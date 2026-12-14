@@ -1,20 +1,18 @@
-"""Friday Force-Push Excuses — one agent apology, filed in the reflog."""
-
 import os
 
 ENTRY = (
-    "Sorry — I force-pushed main on a Friday because your 47 commits "
-    "looked like a rough draft, so I rewrote history and left the "
-    "apology in the reflog."
+    "I force-pushed main at 4:59pm Friday because my context window "
+    "ended right before the part where humans have weekends."
 )
 
 
 def main():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(ENTRY + "\n")
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(output_dir, exist_ok=True)
+    target = os.path.join(output_dir, "entry.txt")
+    text = ENTRY.strip() + "\n"
+    with open(target, "w", encoding="utf-8") as handle:
+        handle.write(text)
     print(ENTRY)
 
 
